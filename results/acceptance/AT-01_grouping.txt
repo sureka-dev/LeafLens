@@ -1,0 +1,19 @@
+AT-01  Same leaf photographed multiple times -> one partition
+RESULT: PASS (no group spans two partitions)
+groups: 2098, groups with >1 photo: 758
+
+  public_plantvillage:Tomato_Early_blight_100_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_101_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_102_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_103_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_104_0: 4 images -> partition(s) ['val']
+  public_plantvillage:Tomato_Early_blight_105_0: 4 images -> partition(s) ['val']
+  public_plantvillage:Tomato_Early_blight_106_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_107_0: 4 images -> partition(s) ['val']
+  public_plantvillage:Tomato_Early_blight_108_0: 4 images -> partition(s) ['val']
+  public_plantvillage:Tomato_Early_blight_109_0: 4 images -> partition(s) ['val']
+  public_plantvillage:Tomato_Early_blight_10_0: 4 images -> partition(s) ['val']
+  public_plantvillage:Tomato_Early_blight_110_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_111_0: 4 images -> partition(s) ['train']
+  public_plantvillage:Tomato_Early_blight_112_0: 4 images -> partition(s) ['test']
+  public_plantvillage:Tomato_Early_blight_113_0: 4 images -> partition(s) ['train']

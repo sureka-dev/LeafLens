@@ -1,0 +1,19 @@
+name: leaflens
+channels: [conda-forge, defaults]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scikit-learn>=1.1
+  - scipy
+  - pillow
+  - matplotlib
+  - joblib
+  - pytest
+  - pip
+  - pip:
+      - opencv-python-headless
+      - imagehash
+      - streamlit
+      - torch
+      - torchvision

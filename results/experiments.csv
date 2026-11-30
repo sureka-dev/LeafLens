@@ -1,0 +1,5 @@
+timestamp,model,n_train,n_val,seed,settings,val_acc,val_macro_f1,seconds
+2026-11-29T15:26:48,baseline/majority,2613,871,42,hand-crafted colour+edge features,0.4064,0.1927,72.6
+2026-11-29T15:26:48,baseline/logreg,2613,871,42,hand-crafted colour+edge features,0.9805,0.978,73.2
+2026-11-29T15:26:52,baseline/random_forest,2613,871,42,hand-crafted colour+edge features,0.9908,0.9905,76.5
+2026-11-29T20:25:22,transfer/mobilenet_v2/basic,2613,871,42,epochs=8 batch=16 lr=0.001 aug=basic weights=imagenet unfreeze_last=False,0.9667,0.9631,1587.4

@@ -1,0 +1,7 @@
+model,partition,subset,class,recall,support
+baseline,test,all,tomato_early_blight,0.98,200
+baseline,test,all,tomato_healthy,0.9842271293375394,317
+baseline,test,all,tomato_septoria_leaf_spot,0.9915492957746479,355
+baseline,test,lighting_group=unknown,tomato_early_blight,0.98,200
+baseline,test,lighting_group=unknown,tomato_healthy,0.9842271293375394,317
+baseline,test,lighting_group=unknown,tomato_septoria_leaf_spot,0.9915492957746479,355

@@ -1,0 +1,15 @@
+numpy
+pandas
+scikit-learn>=1.1
+scipy
+opencv-python-headless
+pillow
+imagehash
+matplotlib
+joblib
+streamlit
+pytest
+# CPU-only PyTorch is enough (install it BEFORE the rest if disk space is tight):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision

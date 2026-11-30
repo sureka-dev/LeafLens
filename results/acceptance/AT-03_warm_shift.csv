@@ -1,0 +1,4 @@
+model,variant,n,accuracy,macro_f1
+transfer,original,872,0.944,0.936
+transfer,"warm (R x1.25, B x0.75)",872,0.892,0.886
+transfer,warm + gray-world white balance (mitigation),872,0.948,0.941
