@@ -1,63 +1,190 @@
-# LeafLens Under Changing Light (ML-08)
+# 🌿 LeafLens – Tomato Leaf Disease Classification
 
-Leaf-image classifier (3-5 visual classes) that stays honest when camera, lighting and background change:
-plant-level splits, a simple baseline vs MobileNetV2, calibration, abstention, and a Streamlit upload app.
-**Educational demo - not an agricultural diagnosis.**
+**An AI-powered tomato leaf analysis system using Machine Learning and Deep Learning.**
 
-## 1. Setup
+LeafLens is a machine-learning-based application designed to classify tomato leaf images into three categories: Healthy, Early Blight, and Septoria Leaf Spot.
+
+The application analyses uploaded leaf images, evaluates image quality, predicts the most likely category, and displays prediction confidence. It also provides model insights to help users understand how the classification system performs.
+
+---
+
+## ✨ Features
+
+- **Leaf Image Classification:** Upload a tomato leaf image and receive a prediction.
+- **Image Quality Assessment:** Checks image quality and provides warnings when the image may affect prediction.
+- **Multiple ML Models:** Compare Random Forest and MobileNetV2 predictions.
+- **Confidence Scores:** View prediction confidence and class probabilities.
+- **Disease Library:** Explore the three supported tomato leaf categories.
+- **Model Insights:** View model evaluation results and performance comparisons.
+- **Prediction History:** Review previous scans during the application session.
+- **Uncertainty Handling:** The system can abstain from making a prediction when the image is unsuitable or confidence is insufficient.
+
+## 🦠 Supported Categories
+
+| Category | Description |
+|---|---|
+| Tomato Healthy | Tomato leaves without the supported disease symptoms |
+| Tomato Early Blight | Leaf disease associated with early blight |
+| Tomato Septoria Leaf Spot | Leaf disease associated with Septoria leaf spot |
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Streamlit | Web application interface |
+| Scikit-learn | Random Forest model |
+| PyTorch | Deep learning model |
+| MobileNetV2 | Transfer learning architecture |
+| Pandas | Dataset and results processing |
+| Pillow (PIL) | Image processing |
+| Matplotlib | Evaluation visualizations |
+
+## 📊 Dataset
+
+The project uses the PlantVillage dataset.
+
+- Dataset source: [PlantVillage on Hugging Face](https://huggingface.co/datasets/mohanty/PlantVillage)
+- Total selected images: **4,362**
+- Supported categories: **3**
+- Training images: **2,613**
+- Validation images: **871**
+- Testing images: **872**
+
+The dataset was divided into training, validation and testing partitions with no plant-group overlap between partitions.
+
+## 🤖 Models Implemented
+
+Two models were developed and evaluated:
+
+1. **Random Forest:** A traditional machine-learning baseline.
+2. **MobileNetV2:** A transfer-learning model based on a pretrained convolutional neural network.
+
+### Model Performance
+
+The following results were obtained on the held-out test dataset.
+
+| Evaluation Metric | Random Forest | MobileNetV2 |
+|---|---:|---:|
+| Accuracy | 98.62% | 94.38% |
+| Macro F1-score | 98.52% | 93.64% |
+| Expected Calibration Error | 0.0036 | 0.0172 |
+
+**Observation:** Random Forest achieved higher accuracy and macro F1-score than MobileNetV2 on the current held-out test set.
+
+These results apply to the selected dataset and evaluation setup. They should not be interpreted as guaranteed performance on real-world photographs.
+
+## 🏗️ Project Structure
+
+```text
+LeafLens/
+│
+├── app.py
+│
+├── src/
+│   ├── config.py
+│   ├── models.py
+│   └── predict.py
+│
+├── models/
+│   ├── baseline.joblib
+│   ├── transfer.pt
+│   └── calibration files
+│
+├── results/
+│   ├── evaluation reports
+│   ├── confusion matrices
+│   └── performance visualizations
+│
+├── data/
+│   └── dataset and manifest
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+*The structure above represents the main project components. Keep your actual repository structure consistent with the files you upload.*
+
+## 🚀 Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd LeafLens
+```
+
+Replace `YOUR_REPOSITORY_URL` with your GitHub repository URL.
+
+### 2. Create a virtual environment
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows   (macOS/Linux: source .venv/bin/activate)
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu   # CPU build, smaller
+```
+
+### 3. Activate the environment
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
-Check everything works on **fake** data first (never report these numbers):
+
+### 5. Run the application
+
 ```bash
-python tools/smoke_test.py            # add --with-transfer to test the PyTorch path too
-pytest -q
+python -m streamlit run app.py
 ```
 
-## 2. Data layout
-```
-data/raw/<source>/<lighting_group>/<label>/<plant_id>__<n>.jpg
-data/sources.csv         # one row per <source>: license, capture_device, location_group, annotator
-data/label_review.csv    # optional: image_id,annotator2_label  (second annotator)
-```
-Read `docs/photo_collection_protocol.md` for the photo rules (15+ leaves, two lighting setups, consent).
-Public dataset images: copy them into `data/raw/public_<name>/<lighting>/<label>/` (use the dataset's own labels, 3-5 classes, 150+ images per class where feasible). Raw files are never edited.
+The application will open in your browser at the local Streamlit address.
 
-## 3. Run order (each step produces evidence for the report)
-```bash
-python -m src.manifest                         # FR-01  manifest, duplicates, blur       -> results/manifest_report.md
-python -m src.eda                              # T3     3 labelled figures + summary     -> results/eda/
-python -m src.split                            # FR-03  plant-level split (CP-2)
-python -m src.train_baseline                   # FR-02  baseline + label suspects
-python -m src.train_transfer --aug basic       # FR-02  MobileNetV2 candidate
-python -m src.evaluate --model baseline        # FR-04  recall, confusion matrix, calibration, abstention
-python -m src.evaluate --model transfer
-python -m src.acceptance --model transfer      # AT-01..03, CP-5 evidence -> results/acceptance/
-streamlit run app.py                           # FR-05  prototype UI
-```
-**Lighting-shift experiment (the core of the project):**
-```bash
-python -m src.split --train-lighting daylight        # train/val on daylight only; test keeps the other lighting
-python -m src.train_transfer --aug basic             # does it drop on unseen lighting?
-python -m src.train_transfer --aug color             # mitigation: colour / white-balance augmentation
-python -m src.evaluate --model transfer              # compare 'lighting_group=...' rows
-```
-Mentor's withheld device/location: `python -m src.split --holdout-col capture_device --holdout-values <device>`.
+## 🧪 Testing and Evaluation
 
-## 4. Preprocessing (NFR-02)
-`src/preprocess.py` is the single place for: EXIF rotation fix -> RGB -> resize 224x224 -> ImageNet normalisation (transfer) or colour/edge features (baseline). Training, evaluation and the app all import it.
+The project includes:
 
-## 5. Folder map
-`src/` code, `app.py` UI, `tests/` unit tests, `tools/` smoke test, `data/` data + manifest + splits, `models/` trained models + calibration, `results/` all evidence, `docs/` T1 definition, protocol, journal, report template, checklists, SRS.pdf.
+- Training, validation and held-out test evaluation.
+- Accuracy and macro F1-score comparison.
+- Confusion matrix analysis.
+- Per-class performance evaluation.
+- Confidence calibration.
+- Robustness testing using controlled image transformations.
 
-## 6. Submission checklist (SRS section 13)
-- [ ] `docs/SRS.pdf` (included)  - [ ] `final_report.pdf` (from `docs/final_report_template.md`)  - [ ] this README
-- [ ] `requirements.txt` / `environment.yml`  - [ ] source code  - [ ] `data/manifest.csv`, `data/sources.csv`, consent log
-- [ ] results table (`results/*_results.csv`) and acceptance evidence (`results/acceptance/`) + screenshots
-- [ ] 3-5 minute demo video (`docs/DEMO_SCRIPT.md`)  - [ ] experiment journal, AI disclosure, repo link
+Robustness experiments showed that image quality and lighting variations can affect prediction performance. Additional testing with diverse real-world images is required.
 
-## 7. Honest limits
-Small data, few devices, 3-5 classes. Quality thresholds in `src/config.py` must be tuned on YOUR data (look at `results/eda/quality_distributions.png`). Results from `smoke_test/` are fake.
+## ⚠️ Limitations
+
+- The current application supports only three tomato leaf categories.
+- Performance may vary with lighting, image quality, background clutter and camera conditions.
+- The dataset is not a complete representation of all real-world tomato leaf conditions.
+- Predictions should be treated as model outputs, not professional agricultural diagnoses.
+- Further validation is needed before practical agricultural deployment.
+
+## 🔮 Future Enhancements
+
+- Support for additional crops and diseases.
+- Larger and more diverse real-world datasets.
+- Improved performance under different lighting conditions.
+- Additional image-quality checks.
+- Deployment as a cloud-hosted application.
+- Integration of agricultural guidance from verified sources.
+
+## 👩‍💻 Author
+
+**Sureka M S**  
+B.Tech – Artificial Intelligence and Data Science  
+SKP Engineering College
+
+## 📄 License
+
+This project is developed for academic and internship purposes. Add an appropriate open-source license before permitting reuse or redistribution.
+
+---
+
+**LeafLens – Making plant health analysis smarter through AI.** 🌱
